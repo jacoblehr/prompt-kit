@@ -1,0 +1,112 @@
+{
+  "inputs": {
+    "request": {
+      "text": "Explain why the parser stops when a log contains an empty line. It should continue after an empty line. Recommend one test without running it."
+    },
+    "constraints": [
+      "Use supplied observations only; do not run commands or change files."
+    ],
+    "observations": [
+      {
+        "id": "obs-1",
+        "observation": "A supplied test report says parsing ['a', '', 'b'] returned ['a'].",
+        "source": "user-provided test report, case empty-line"
+      },
+      {
+        "id": "obs-2",
+        "observation": "The supplied excerpt contains: if (!line) break;",
+        "source": "user-provided parser excerpt, line 12"
+      }
+    ]
+  },
+  "results": {
+    "frame-task": {
+      "status": "complete",
+      "artifact": {
+        "objective": "Explain the early stop and recommend a discriminating test.",
+        "inScope": [
+          "Empty-line handling in the supplied parser excerpt"
+        ],
+        "outOfScope": [
+          "Changing or running the parser"
+        ],
+        "expected": "Continue parsing after an empty line.",
+        "observed": "Parsing stopped at the empty line in the supplied test report.",
+        "constraints": [
+          "Use supplied observations only; do not run commands or change files."
+        ],
+        "knowns": [
+          "The supplied excerpt breaks on a falsy line."
+        ],
+        "unknowns": [
+          "Whether the excerpt matches the code used for the test report."
+        ]
+      },
+      "evidence": [
+        "obs-1",
+        "obs-2"
+      ],
+      "issues": []
+    },
+    "trace-causes": {
+      "status": "complete",
+      "artifact": {
+        "candidates": [
+          {
+            "claim": "The empty line may trigger the break in the supplied excerpt.",
+            "evidenceIds": [
+              "obs-1",
+              "obs-2"
+            ],
+            "certainty": "candidate"
+          }
+        ],
+        "contradictions": [],
+        "unknowns": [
+          "The hypothesis has not been tested against the running implementation."
+        ]
+      },
+      "evidence": [
+        "obs-1",
+        "obs-2"
+      ],
+      "issues": []
+    },
+    "design-experiment": {
+      "status": "complete",
+      "artifact": {
+        "question": "Does an empty line terminate parsing rather than get skipped?",
+        "action": "Recommend comparing parser results for ['a', '', 'b'] and ['a', 'b'] in an authorized test environment; do not execute the comparison.",
+        "expectedSignals": [
+          "Only the empty-line case truncates if the hypothesis is correct."
+        ],
+        "risks": [
+          "The supplied excerpt may differ from the tested implementation."
+        ],
+        "requiresApproval": true,
+        "stopCondition": "Stop if testing requires access or changes outside the authorized environment."
+      },
+      "evidence": [
+        "obs-1",
+        "obs-2"
+      ],
+      "issues": []
+    }
+  },
+  "blocked": {
+    "status": "blocked",
+    "artifact": null,
+    "evidence": [],
+    "issues": [
+      "Supply at least one observation before causal assessment."
+    ]
+  },
+  "failed": {
+    "status": "failed",
+    "artifact": null,
+    "evidence": [],
+    "issues": [
+      "The supplied material could not be interpreted reliably."
+    ]
+  }
+}

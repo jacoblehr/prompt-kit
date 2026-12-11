@@ -1,0 +1,15 @@
+{{{instructions}}}
+
+{{#if (eq type "guardrail")}}
+artifact:
+{paste artifact}
+{{else if (eq type "rubric")}}
+artifact:
+{paste artifact}
+{{else}}
+context:
+{paste context}
+{{/if}}
+
+Return:
+{{{returns}}}

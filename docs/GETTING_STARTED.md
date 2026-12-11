@@ -12,19 +12,25 @@
 
 ### Option B: CLI (Fast Discovery)
 
+From a checkout, install dependencies with a supported Node version (22.22.2+ on 22.x, 24.15+ on 24.x, or 26+):
+
 ```bash
+npm ci
+
 # Search for stacks
-npx prompt-kit search "debug"
+node bin/cli.js search "debug"
 
 # List all blocks
-npx prompt-kit list blocks
+node bin/cli.js list blocks
 
 # List all stacks
-npx prompt-kit list stacks
+node bin/cli.js list stacks
 
 # See statistics
-npx prompt-kit stats
+node bin/cli.js stats
 ```
+
+Optionally run `npm link` to expose the `prompt-kit` command. These instructions do not depend on a published npm package.
 
 ## How Prompt Kit Works
 

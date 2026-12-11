@@ -1,4 +1,4 @@
-# {{name | title}}
+# {{type}}.{{name}}
 
 ## Purpose
 {{purpose}}
@@ -13,27 +13,12 @@
 {{adds}}
 
 ## Returns
-{{^returns}}
-Returns the input transformed according to the block's contract.
-{{/returns}}
-{{^returns}}
 {{returns}}
-{{/returns}}
 
-## Pairs with
-{{^pairsWith}}
-None specified.
-{{/pairsWith}}
-{{^pairsWith}}
-{{pairsWith}}
-{{/pairsWith}}
+{{#if (eq type "rubric")}}
+Questions:
+- Does the artifact satisfy {{returns}}?
 
-## Avoid when
-{{^avoidWhen}}
-None specified.
-{{/avoidWhen}}
-{{^avoidWhen}}
-{{avoidWhen}}
-{{/avoidWhen}}
-
----
+{{/if}}
+## Metadata
+- type: {{type}}

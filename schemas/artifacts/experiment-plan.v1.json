@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "experiment-plan/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question",
+    "action",
+    "expectedSignals",
+    "risks",
+    "requiresApproval",
+    "stopCondition"
+  ],
+  "properties": {
+    "question": { "type": "string", "minLength": 1 },
+    "action": { "type": "string", "minLength": 1 },
+    "expectedSignals": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "risks": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "requiresApproval": { "type": "boolean" },
+    "stopCondition": { "type": "string", "minLength": 1 }
+  }
+}

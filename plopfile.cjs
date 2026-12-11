@@ -1,228 +1,85 @@
-const path = require('path')
-const fs = require('fs')
+const fs = require('node:fs')
+const path = require('node:path')
+
+const validName = (value) => /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(value) || 'Use kebab-case.'
+const required = (value) => Boolean(value && value.trim()) || 'Required.'
 
 module.exports = function (plop) {
-  const blocksDir = path.join(__dirname, 'prompts')
-  const stacksDir = path.join(__dirname, 'stacks')
-
-  // Helper to get existing categories for selection
-  const getBlockCategories = () => {
-    const categories = []
-    const blocksPath = path.join(blocksDir, 'blocks')
-    if (fs.existsSync(blocksPath)) {
-      fs.readdirSync(blocksPath).forEach((dir) => {
-        if (fs.statSync(path.join(blocksPath, dir)).isDirectory()) {
-          categories.push(dir)
-        }
-      })
-    }
-    return categories
-  }
-
-  const getConceptCategories = () => {
-    const categories = []
-    const conceptsPath = path.join(blocksDir, 'concepts')
-    if (fs.existsSync(conceptsPath)) {
-      fs.readdirSync(conceptsPath).forEach((dir) => {
-        if (fs.statSync(path.join(conceptsPath, dir)).isDirectory()) {
-          categories.push(dir)
-        }
-      })
-    }
-    return categories
-  }
-
-  const getDomains = () => {
-    const domains = []
-    const conceptsPath = path.join(blocksDir, 'concepts')
-    const domainPath = path.join(conceptsPath, '{{category}}')
-    if (fs.existsSync(domainPath)) {
-      fs.readdirSync(domainPath).forEach((file) => {
-        if (file.endsWith('.md')) {
-          domains.push(file.replace('.md', ''))
-        }
-      })
-    }
-    return domains
-  }
-
+  plop.setHelper('eq', (left, right) => left === right)
   plop.setGenerator('block', {
-    description: 'Create a new prompt block',
-    prompting: function (answers) {
-      return plop.prompt([
-        {
-          type: 'list',
-          name: 'type',
-          message: 'What type of block?',
-          choices: ['frame', 'mode', 'strategy', 'lens', 'guardrail', 'schema', 'rubric'],
-        },
-        {
-          type: 'input',
-          name: 'name',
-          message: 'Block name (kebab-case):',
-          validate: function (input) {
-            return (input && /^[a-z][a-z0-9-]*$/.test(input)) || 'use kebab-case'
-          },
-        },
-        {
-          type: 'input',
-          name: 'purpose',
-          message: 'Purpose:',
-        },
-        {
-          type: 'input',
-          name: 'useWhen',
-          message: 'Use when:',
-        },
-        {
-          type: 'input',
-          name: 'expects',
-          message: 'Expects:',
-        },
-        {
-          type: 'input',
-          name: 'adds',
-          message: 'Adds:',
-        },
-        {
-          type: 'input',
-          name: 'returns',
-          message: 'Returns (comma-separated):',
-          default: 'Transformed input',
-        },
-        {
-          type: 'input',
-          name: 'pairsWith',
-          message: 'Pairs with (comma-separated):',
-          default: '',
-        },
-        {
-          type: 'input',
-          name: 'avoidWhen',
-          message: 'Avoid when:',
-          default: '',
-        },
-      ])
-    },
-    writing: function (answers) {
-      const template = plop.readFileString('plop-templates/blocks/' + answers.type + '.hbs')
-      var content = plop.renderString(template, answers)
-      var dir = path.join(blocksDir, 'blocks', answers.name)
-      var file = path.join(dir, 'README.md')
-      fs.ensureDirSync(dir)
-      fs.writeFileSync(file, content)
-      return 'Created block at ' + file
-    },
-  })
-
-  plop.setGenerator('snippet', {
-    description: 'Create a new prompt snippet',
-    prompting: function (answers) {
-      return plop.prompt([
-        {
-          type: 'input',
-          name: 'name',
-          message: 'Snippet name (kebab-case):',
-          validate: function (input) {
-            return input && /^[a-z][a-z0-9-]*$/.test(input)
-          },
-        },
-        {
-          type: 'input',
-          name: 'type',
-          message: 'Block type (frame/mode/strategy/lens/guardrail/schema/rubric):',
-          default: 'frame',
-        },
-        {
-          type: 'input',
-          name: 'purpose',
-          message: 'Purpose:',
-        },
-        {
-          type: 'input',
-          name: 'useWhen',
-          message: 'Use when:',
-        },
-        {
-          type: 'input',
-          name: 'expects',
-          message: 'Expects:',
-        },
-        {
-          type: 'input',
-          name: 'adds',
-          message: 'Adds:',
-        },
-        {
-          type: 'input',
-          name: 'returns',
-          message: 'Returns (comma-separated):',
-          default: 'Transformed input',
-        },
-        {
-          type: 'input',
-          name: 'pairsWith',
-          message: 'Pairs with (comma-separated):',
-          default: '',
-        },
-        {
-          type: 'input',
-          name: 'avoidWhen',
-          message: 'Avoid when:',
-          default: '',
-        },
-      ])
-    },
-    writing: function (answers) {
-      var template = plop.readFileString('plop-templates/blocks/snippet.hbs')
-      var content = plop.renderString(template, answers)
-      var file = path.join(blocksDir, 'snippets', answers.name + '.md')
-      fs.writeFileSync(file, content)
-      return 'Created snippet at ' + file
-    },
+    description: 'Create an active block with documentation and copyable instructions',
+    prompts: [
+      {
+        type: 'list',
+        name: 'type',
+        message: 'Block type:',
+        choices: ['frame', 'mode', 'strategy', 'recurse', 'guardrail', 'schema', 'rubric'],
+      },
+      { type: 'input', name: 'name', message: 'Block name (kebab-case):', validate: validName },
+      { type: 'input', name: 'purpose', message: 'Purpose:', validate: required },
+      { type: 'input', name: 'useWhen', message: 'Use when:', validate: required },
+      { type: 'input', name: 'expects', message: 'Expects:', validate: required },
+      { type: 'input', name: 'adds', message: 'Adds:', validate: required },
+      { type: 'input', name: 'returns', message: 'Return fields:', validate: required },
+      { type: 'input', name: 'instructions', message: 'Instructions:', validate: required },
+    ],
+    actions: [
+      {
+        type: 'add',
+        path: 'prompts/blocks/{{type}}.{{name}}/README.md',
+        templateFile: 'plop-templates/blocks/prompt-block.hbs',
+      },
+      {
+        type: 'add',
+        path: 'prompts/blocks/{{type}}.{{name}}/prompt.md',
+        templateFile: 'plop-templates/blocks/prompt.hbs',
+      },
+    ],
   })
 
   plop.setGenerator('stack', {
-    description: 'Create a new stack',
-    prompting: function (answers) {
-      return plop.prompt([
+    description: 'Create a stack recipe (then register it in scripts/catalog/config.mjs)',
+    prompts: [
+      { type: 'input', name: 'name', message: 'Stack name (kebab-case):', validate: validName },
+      { type: 'input', name: 'job', message: 'Job description:', validate: required },
+      {
+        type: 'input',
+        name: 'blocks',
+        message: 'Block IDs (comma-separated):',
+        validate(value) {
+          const refs = value.split(',').map((ref) => ref.trim())
+          return (
+            (refs.length > 0 &&
+              refs.every(
+                (ref) =>
+                  /^[a-z]+\.[a-z0-9-]+$/.test(ref) &&
+                  fs.existsSync(path.join(__dirname, 'prompts/blocks', ref, 'prompt.md'))
+              )) ||
+            'Provide existing block IDs, comma-separated.'
+          )
+        },
+      },
+      { type: 'input', name: 'output', message: 'Expected output:', validate: required },
+      {
+        type: 'input',
+        name: 'notes',
+        message: 'Composition notes (include any mode handoff):',
+        validate: required,
+      },
+    ],
+    actions(data) {
+      const refs = data.blocks.split(',').map((ref) => ref.trim())
+      return [
         {
-          type: 'input',
-          name: 'name',
-          message: 'Stack name (kebab-case):',
-          validate: function (input) {
-            return input && /^[a-z][a-z0-9-]*$/.test(input)
+          type: 'add',
+          path: 'stacks/{{name}}.md',
+          templateFile: 'plop-templates/stack.hbs',
+          data: {
+            sequence: refs.map((ref, index) => `${index + 1}. \`${ref}\``).join('\n'),
+            minimum: refs.map((ref) => `\`${ref}\``).join(' + '),
           },
         },
-        {
-          type: 'input',
-          name: 'job',
-          message: 'Job description:',
-        },
-      ])
-    },
-    writing: function (answers) {
-      var template = [
-        '# Stack: ' + answers.name,
-        '',
-        'Use when',
-        '',
-        '## Composition notes',
-        '',
-        '**Minimum blocks:**',
-        '',
-        '**Full sequence:**',
-        '',
-        '## Block order rationale',
-        '',
-        '## Common swaps',
-        '',
-        '## Common failure mode',
-        '',
-      ].join('\n')
-      var file = path.join(stacksDir, answers.name + '.md')
-      fs.writeFileSync(file, template)
-      return 'Created stack at ' + file
+      ]
     },
   })
 }

@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "generator": "prompt-kit/skills-v1",
+  "recipe": {
+    "id": "diagnose-fault",
+    "version": "0.1.0"
+  },
+  "compilerHash": "22b417154f2b8d81e47ab6ffd5e4f04f704995f21db7cdb48f471b538bf4218e",
+  "sources": {
+    "components/check-source-grounding/component.json": "2130e2213030cf1e0cc24960de8fa9c747e535fe6cd574465fd714eccec89e53",
+    "components/check-source-grounding/instructions.md": "e14adce215498a1e6a960d3d956158eca4ed3d3844a5af5630a87a8f76ad90a0",
+    "components/design-experiment/component.json": "ff1bebfa413d8c07a92d29c0e5868d2d077bda23a82794f2f5b052e70816473a",
+    "components/design-experiment/instructions.md": "1c561d92195194f8f994f90667ee438aaeb31c4defd62457d7bc377eb5bff009",
+    "components/frame-task/component.json": "91662c1b9ba91c3a68dbf15e1672df8e007f0e3d45269029a93dd19da091171e",
+    "components/frame-task/instructions.md": "598e9d6bbb8b8c0f215ff94486e038e63325cc33a674a2b1e2238c76051598c2",
+    "components/method-cause-mapping/component.json": "3c0ad79b24aa2bf7d40e564407283bb5fdf85df4a8a5bdf0a06dbe83ace22cff",
+    "components/method-cause-mapping/instructions.md": "34ce737be3b5f94752a8e6d49f5e1a8e998437a9e6853561cabde788e4896b3e",
+    "components/trace-causes/component.json": "df747b5113b41fcf70d0074f06497f35ed49f612ab0014a2e57141daddfd6868",
+    "components/trace-causes/instructions.md": "9a06f15f35c443a23d22768f18612e03dea1746742d04e30844866b6d4204f49",
+    "fixtures/skills/diagnose-fault.cases.json": "d1a07ad4a43642694f52708e234699322a2cd5b837cfc4d0c697e1d2f4f07d27",
+    "fixtures/skills/diagnostic-contracts.json": "92c6895323c5a571fabfc1babab7e04bdfaa459855f2272bb9434716ac514f02",
+    "prompts/blocks/frame.cause-mapping/prompt.md": "b6c056e735e450de36dc1669285cfcfed43ca83612cc77bf52f65e3c7cba175d",
+    "prompts/blocks/frame.task/prompt.md": "8337ef07d4105c49e00d9788d44351a35cb745dfb27d66c9edf467ab356fade4",
+    "prompts/blocks/guardrail.source-grounding/prompt.md": "7994420dae4eff5fffe8c178d4da46a18e5c53f166ac4e45a1ca081cd358d1ef",
+    "prompts/blocks/schema.execution-brief/prompt.md": "e2357903019f3ad18225969ce70a60635386c6cfe355553de5ce5dbc3311ee1b",
+    "recipes/diagnose-fault.json": "aa1f7f3e1c1d0a0389b6a498c5e0f77fe52a0a30485d591119533e89e9cf8b7f",
+    "schemas/artifacts/causal-assessment.v1.json": "168f17604a9b58803b683bb9ebfd3dfd6ae79e1c8dc26bd1fa4b819a34df5a7d",
+    "schemas/artifacts/constraints.v1.json": "53aecd2d2210ff4f17872fa1eff694caeed35a54f2e3e9247782fad5add25ac4",
+    "schemas/artifacts/evidence-set.v1.json": "42e952d54a88c44f67347b204a8cbea5fdf766c2bbe8dcd5cf2de0a857529e15",
+    "schemas/artifacts/experiment-plan.v1.json": "cfdeb74dcf93d4bc1a0ae130cd49515c89dcc71ce94b418257e619cbe7e6806a",
+    "schemas/artifacts/problem-frame.v1.json": "4f7dabf96db64bc226d0b6e303f6b662dd016bb3080e66e8fbc7c6fd6aae385b",
+    "schemas/artifacts/request.v1.json": "3fcce74723c8c4eb636c79d868dd6260bd909ae2a278f48fce391644a8967319",
+    "schemas/contracts/component.json": "822dc5af90cb3e8251811b1cf19660eef1bb20ec26c1de71ab3a037c0d53a58d",
+    "schemas/contracts/recipe.json": "368145ff83e000ad0452a21aefc10abcb424ca8243ee7cc8948667b44d4c8c56",
+    "schemas/contracts/result.json": "f048a09329792b1ab46f735c53e6f00a89642f65441d3c2327d8fd131caa220b"
+  },
+  "outputs": {
+    "SKILL.md": "3f50465289ac2d53fb09e6ba12fa64995cd1455cd9985e02e078977857bc30a0",
+    "references/cases.json": "59be80cc17ecfbfbafbfb637aedc43272a6a116f490f6ef52fe1db7cdc711de4",
+    "references/contracts.json": "85a99f00e8a28ea9cf79406b991e40502bd4f2224e5d8fe6a3467d38d22f018e",
+    "references/examples.json": "5dd52f623247541cc19ccd01ea3d68b00f2a8e9f51f8b20c920601f7e5e5fdb4",
+    "references/methods.md": "641a004c5afc7e4740ea41b8fe697c677c2233011bb0f4910163c2833a04b6c5"
+  }
+}

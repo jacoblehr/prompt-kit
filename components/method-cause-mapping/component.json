@@ -1,0 +1,10 @@
+{
+  "contractVersion": 1,
+  "id": "method-cause-mapping",
+  "version": "0.1.0",
+  "kind": "atom",
+  "description": "Trace candidate causal chains; a likely cause is not a verified cause.",
+  "legacyIds": ["frame.cause-mapping"],
+  "instructions": ["components/method-cause-mapping/instructions.md"],
+  "uses": []
+}

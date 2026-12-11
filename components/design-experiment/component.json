@@ -1,0 +1,24 @@
+{
+  "contractVersion": 1,
+  "id": "design-experiment",
+  "version": "0.1.0",
+  "kind": "capability",
+  "description": "Recommend one bounded discriminating test; do not run it or claim a fix was verified.",
+  "legacyIds": ["schema.execution-brief"],
+  "instructions": ["components/design-experiment/instructions.md"],
+  "uses": [],
+  "inputs": {
+    "problem": { "schema": "problem-frame/v1", "required": true },
+    "assessment": { "schema": "causal-assessment/v1", "required": true },
+    "constraints": { "schema": "constraints/v1", "required": true }
+  },
+  "output": { "schema": "experiment-plan/v1" },
+  "effects": [],
+  "limits": { "maxPasses": 1 },
+  "verification": [
+    "Name one test, its discriminating signals, risks, and stop condition.",
+    "Recommend only; do not execute commands, write files, or delegate.",
+    "If no safe test fits supplied constraints, return blocked with the reason.",
+    "Mark actions requiring approval; proposing a test does not grant permission to run it."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "contractVersion": 1,
+  "id": "check-source-grounding",
+  "version": "0.1.0",
+  "kind": "atom",
+  "description": "Distinguish supported, inferred, unsupported, and contradicted claims.",
+  "legacyIds": ["guardrail.source-grounding"],
+  "instructions": ["components/check-source-grounding/instructions.md"],
+  "uses": []
+}

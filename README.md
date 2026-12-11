@@ -14,8 +14,12 @@ Open `index.html` in your browser. No install, no config, no friction.
 **Start with a stack for common tasks:**
 
 ```bash
-npx prompt-kit search "debug"
+# From this checkout, using Node 22.22.2+ (22.x), 24.15+ (24.x), or 26+
+npm ci
+node bin/cli.js search "debug"
 ```
+
+The browser needs no Node installation. For an installed `prompt-kit` command, run `npm link` after `npm ci`. Registry publication is not assumed.
 
 ## What Is Prompt Kit?
 
@@ -28,34 +32,34 @@ You copy a block or stack into your prompt, fill in your context, and get a stru
 
 ## Pre-Built Stacks
 
-| Stack | Use for |
-| --- | --- |
-| `frame-problem` | Clarify a vague request before choosing a direction |
-| `debug` | Systematic bug or incident diagnosis |
-| `decide` | Traceable high-stakes decision-making |
-| `research` | Evidence gathering before deciding or writing |
-| `experiment-design` | Design a useful test before acting on a hypothesis |
-| `weird-prototype` | Test a strange idea before normalizing or discarding it |
-| `assumption-inversion` | Generate non-obvious options by inverting fixed-looking assumptions |
-| `counterfactual-roadmap` | Plan backward from alternate futures and trigger signals |
-| `customer-insight-synthesis` | Turn feedback or interviews into decision-useful insight |
-| `requirements-from-feedback` | Convert feedback or research notes into grounded requirements |
-| `feature-design` | Requirements, success criteria, and execution planning |
-| `rollout-plan` | Stage a launch, change, or policy update with adoption and rollback explicit |
-| `agentic-coding` | Autonomous repo changes with discovery, implementation slices, verification, and handoff |
-| `implement-change` | Bounded code changes with acceptance criteria and verification |
-| `test-strategy` | Risk-based test planning for features, fixes, refactors, and system changes |
-| `refactor-plan` | Behavior-preserving refactors with invariants and rollback checkpoints explicit |
-| `api-contract-design` | API contracts with consumers, compatibility, errors, and validation explicit |
-| `safe-migration` | Risk-managed schema or API migration |
-| `review-code` | Correctness, contracts, and blast-radius review |
-| `negative-space-critique` | Find what an artifact omits, avoids, or silently assumes |
-| `ethical-review` | Identify concrete harms, affected parties, and mitigation tradeoffs |
-| `usability-review` | Evaluate whether a workflow or interface lets users complete the job |
-| `turn-notes-into-draft` | Convert messy source material into an audience-fit draft |
-| `creative-brief` | Shape a creative request into usable concept direction |
-| `make-playbook` | Turn repeated work or lessons into a reusable procedure |
-| `build-system-prompt` | Persistent prompt and instruction-set design |
+| Stack                        | Use for                                                                                  |
+| ---------------------------- | ---------------------------------------------------------------------------------------- |
+| `frame-problem`              | Clarify a vague request before choosing a direction                                      |
+| `debug`                      | Systematic bug or incident diagnosis                                                     |
+| `decide`                     | Traceable high-stakes decision-making                                                    |
+| `research`                   | Evidence gathering before deciding or writing                                            |
+| `experiment-design`          | Design a useful test before acting on a hypothesis                                       |
+| `weird-prototype`            | Test a strange idea before normalizing or discarding it                                  |
+| `assumption-inversion`       | Generate non-obvious options by inverting fixed-looking assumptions                      |
+| `counterfactual-roadmap`     | Plan backward from alternate futures and trigger signals                                 |
+| `customer-insight-synthesis` | Turn feedback or interviews into decision-useful insight                                 |
+| `requirements-from-feedback` | Convert feedback or research notes into grounded requirements                            |
+| `feature-design`             | Requirements, success criteria, and execution planning                                   |
+| `rollout-plan`               | Stage a launch, change, or policy update with adoption and rollback explicit             |
+| `agentic-coding`             | Autonomous repo changes with discovery, implementation slices, verification, and handoff |
+| `implement-change`           | Bounded code changes with acceptance criteria and verification                           |
+| `test-strategy`              | Risk-based test planning for features, fixes, refactors, and system changes              |
+| `refactor-plan`              | Behavior-preserving refactors with invariants and rollback checkpoints explicit          |
+| `api-contract-design`        | API contracts with consumers, compatibility, errors, and validation explicit             |
+| `safe-migration`             | Risk-managed schema or API migration                                                     |
+| `review-code`                | Correctness, contracts, and blast-radius review                                          |
+| `negative-space-critique`    | Find what an artifact omits, avoids, or silently assumes                                 |
+| `ethical-review`             | Identify concrete harms, affected parties, and mitigation tradeoffs                      |
+| `usability-review`           | Evaluate whether a workflow or interface lets users complete the job                     |
+| `turn-notes-into-draft`      | Convert messy source material into an audience-fit draft                                 |
+| `creative-brief`             | Shape a creative request into usable concept direction                                   |
+| `make-playbook`              | Turn repeated work or lessons into a reusable procedure                                  |
+| `build-system-prompt`        | Persistent prompt and instruction-set design                                             |
 
 ## Build Your Own Composition
 
@@ -84,15 +88,15 @@ Saved stacks follow the same bias: the `Blocks` list is the concise default to c
 
 ## Block Types
 
-| Type        | Job                                                    |
-| ----------- | ------------------------------------------------------ |
-| `frame`     | Define the task, objective, scope, or success criteria |
-| `mode`      | Set the overarching cognitive stance                   |
-| `strategy`  | Control the reasoning mechanic or method of thought    |
+| Type        | Job                                                              |
+| ----------- | ---------------------------------------------------------------- |
+| `frame`     | Define the task, objective, scope, or success criteria           |
+| `mode`      | Set the overarching cognitive stance                             |
+| `strategy`  | Control the reasoning mechanic or method of thought              |
 | `recurse`   | Bound decomposition, branch selection, evaluation, or refinement |
-| `guardrail` | Prevent common failure modes and reasoning errors      |
-| `schema`    | Shape the output format or structure                   |
-| `rubric`    | Define what "good" looks like for evaluation           |
+| `guardrail` | Prevent common failure modes and reasoning errors                |
+| `schema`    | Shape the output format or structure                             |
+| `rubric`    | Define what "good" looks like for evaluation                     |
 
 ## Stack Families
 
@@ -107,31 +111,46 @@ Saved stacks follow the same bias: the `Blocks` list is the concise default to c
 
 ## Quick Reference
 
-| Action            | Method                                    |
-| ----------------- | ----------------------------------------- |
-| Search everything | `/` in browser or `npx prompt-kit search` |
-| List blocks       | `npx prompt-kit list blocks`              |
-| List stacks       | `npx prompt-kit list stacks`              |
-| Show stats        | `npx prompt-kit stats`                    |
-| Add domain context | paste a file from `domains/` after a stack |
-| Validate assets   | `npm run validate`                        |
-| Build site data   | `npm run build`                           |
+| Action             | Method                                             |
+| ------------------ | -------------------------------------------------- |
+| Search everything  | `/` in browser or `node bin/cli.js search <query>` |
+| List blocks        | `node bin/cli.js list blocks`                      |
+| List stacks        | `node bin/cli.js list stacks`                      |
+| Show stats         | `node bin/cli.js stats`                            |
+| Add domain context | paste a file from `domains/` after a stack         |
+| Validate assets    | `npm run validate`                                 |
+| Build site data    | `npm run build`                                    |
 
 ## Developer Commands
 
-- `npx plop` — Interactive generator for new blocks and stacks
-- `npm run build` — Rebuild browser catalog (`site-data.js`)
-- `npm run validate` — Check asset integrity
-- `npm run build:check` — Confirm generated browser catalog is current
+- `npm run new:block` / `npm run new:stack` — Generate active assets; register new stacks in `scripts/catalog/config.mjs`, then rebuild
+- `npm run build` — Rebuild the browser catalog and portable diagnostic skill
+- `npm run validate` — Check asset integrity and skill contracts
+- `npm run skills:validate` — Validate component schemas, references, and recipe handoffs
+- `npm run skills:inventory` — Inspect classification and pilot seed mapping
+- `npm run skills:build` / `npm run skills:check` — Export or check `skills/diagnose-fault/`
+- `npm run build:check` — Confirm generated browser catalog and skill bundle are current
 - `npm run lint` — Lint JavaScript files
 - `npm run typecheck` — Type-check browser JavaScript with `tsc`
 - `npm run format` — Format with Prettier
 - `npm test` — Run tests
+- `npm run test:coverage` — Run tests with Node's built-in coverage
 - `npm run verify` — Run validate + generated-data check + lint + typecheck + tests
 
 ## Contributing
 
-Use `npx plop` to add new blocks or stacks, then run `npm run verify` before publishing changes.
+Use the generators to add new blocks or stacks, then run `npm run build` and `npm run verify` before publishing changes. CI verifies Node 22 and 24, coverage execution, and dependency advisories.
+
+## Evolution toward skills
+
+The current product remains a static prompt composer. The next step is a library of bounded, testable capabilities with explicit inputs, outputs, verification, and safe composition—not one `SKILL.md` per existing block.
+
+- [Repository review](docs/REVIEW.md) — Findings, maintenance changes, and remaining gaps
+- [Composable skills roadmap](docs/SKILLS_ROADMAP.md) — Architecture, pilot, and migration gates
+- [Implemented skill contracts](docs/SKILL_CONTRACTS.md) — Definitions, validation API, inventory, and current limits
+- [Portable skill export](docs/SKILL_EXPORT.md) — Build, inspect, and copy the standalone diagnostic skill
+
+The first contract layer defines three diagnostic capabilities, two shared atoms, six artifact schemas, and one explicitly bound recipe. A deterministic exporter now produces [`skills/diagnose-fault/SKILL.md`](skills/diagnose-fault/SKILL.md) with self-contained references and provenance. Copy the whole directory, not just that file. Existing prompts and stacks remain supported and unchanged. There is no executor or measured model-quality result yet.
 
 ## Documentation
 

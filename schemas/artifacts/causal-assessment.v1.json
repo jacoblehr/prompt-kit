@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "causal-assessment/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["candidates", "contradictions", "unknowns"],
+  "properties": {
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "evidenceIds", "certainty"],
+        "properties": {
+          "claim": { "type": "string", "minLength": 1 },
+          "evidenceIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "certainty": { "enum": ["candidate", "confirmed", "unsupported"] }
+        }
+      }
+    },
+    "contradictions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "unknowns": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  }
+}

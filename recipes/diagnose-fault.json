@@ -1,0 +1,43 @@
+{
+  "contractVersion": 1,
+  "id": "diagnose-fault",
+  "version": "0.1.0",
+  "description": "Diagnose software faults from supplied reports, logs, or test observations and recommend one safe discriminating experiment. Use when a failure needs evidence-grounded causal assessment; not for implementing fixes, running tests, or general ideation.",
+  "resources": {
+    "examples": "fixtures/skills/diagnostic-contracts.json",
+    "cases": "fixtures/skills/diagnose-fault.cases.json"
+  },
+  "inputs": {
+    "request": { "schema": "request/v1", "required": true },
+    "constraints": { "schema": "constraints/v1", "required": true },
+    "observations": { "schema": "evidence-set/v1", "required": true }
+  },
+  "steps": [
+    {
+      "id": "frame",
+      "capability": "frame-task",
+      "bindings": {
+        "request": { "input": "request" },
+        "constraints": { "input": "constraints" },
+        "observations": { "input": "observations" }
+      }
+    },
+    {
+      "id": "assess",
+      "capability": "trace-causes",
+      "bindings": { "problem": { "step": "frame" }, "observations": { "input": "observations" } }
+    },
+    {
+      "id": "experiment",
+      "capability": "design-experiment",
+      "bindings": {
+        "problem": { "step": "frame" },
+        "assessment": { "step": "assess" },
+        "constraints": { "input": "constraints" }
+      }
+    }
+  ],
+  "output": { "step": "experiment" },
+  "effects": [],
+  "stopOn": ["blocked", "failed"]
+}

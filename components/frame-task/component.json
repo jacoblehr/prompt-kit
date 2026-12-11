@@ -1,0 +1,23 @@
+{
+  "contractVersion": 1,
+  "id": "frame-task",
+  "version": "0.1.0",
+  "kind": "capability",
+  "description": "Frame a supplied fault report without inventing missing facts.",
+  "legacyIds": ["frame.task"],
+  "instructions": ["components/frame-task/instructions.md"],
+  "uses": [],
+  "inputs": {
+    "request": { "schema": "request/v1", "required": true },
+    "constraints": { "schema": "constraints/v1", "required": true },
+    "observations": { "schema": "evidence-set/v1", "required": false }
+  },
+  "output": { "schema": "problem-frame/v1" },
+  "effects": [],
+  "limits": { "maxPasses": 1 },
+  "verification": [
+    "Separate supplied facts from inferred objectives and unknowns.",
+    "State the scope and preserve supplied constraints literally.",
+    "Use null for missing expected or observed behavior and identify the gap in unknowns."
+  ]
+}
