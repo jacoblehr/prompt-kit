@@ -123,7 +123,7 @@ Saved stacks follow the same bias: the `Blocks` list is the concise default to c
 
 ## Developer Commands
 
-- `npm run new:block` / `npm run new:stack` — Generate active assets; register new stacks in `scripts/catalog/config.mjs`, then rebuild
+- `npm run new:block` / `npm run new:stack` — Generate active assets; the stack generator also registers the stack's metadata and order in `scripts/catalog/config.mjs`. Rebuild afterwards
 - `npm run build` — Rebuild the browser catalog and portable diagnostic skill
 - `npm run validate` — Check asset integrity and skill contracts
 - `npm run skills:validate` — Validate component schemas, references, and recipe handoffs
@@ -133,13 +133,15 @@ Saved stacks follow the same bias: the `Blocks` list is the concise default to c
 - `npm run lint` — Lint JavaScript files
 - `npm run typecheck` — Type-check browser JavaScript with `tsc`
 - `npm run format` — Format with Prettier
+- `npm run format:check` — Check formatting of code, contract JSON, and workflows (browser scripts and prompt Markdown are excluded for now)
 - `npm test` — Run tests
 - `npm run test:coverage` — Run tests with Node's built-in coverage
-- `npm run verify` — Run validate + generated-data check + lint + typecheck + tests
+- `npm run test:coverage:skills` — Run tests and enforce minimum coverage for `scripts/skills/`
+- `npm run verify` — Run validate + generated-data check + lint + format check + typecheck + tests
 
 ## Contributing
 
-Use the generators to add new blocks or stacks, then run `npm run build` and `npm run verify` before publishing changes. CI verifies Node 22 and 24, coverage execution, and dependency advisories.
+Use the generators to add new blocks or stacks, then run `npm run build` and `npm run verify` before publishing changes. CI verifies Node 22 and 24, the skills coverage threshold, and dependency advisories.
 
 ## Evolution toward skills
 

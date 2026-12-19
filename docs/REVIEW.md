@@ -1,6 +1,6 @@
 # Repository review
 
-Maintenance-review snapshot. Follow-up: the structural contract foundation is now implemented with 103 passing tests; see [SKILL_CONTRACTS.md](./SKILL_CONTRACTS.md). The legacy catalog remains textual; a pilot `diagnose-fault` bundle export exists (see [SKILL_EXPORT.md](./SKILL_EXPORT.md)), but behavioral evaluation is still pending. The findings and maintenance-stage counts below preserve the original review baseline.
+Maintenance-review snapshot. Follow-up: the structural contract foundation is now implemented and covered by the test suite; see [SKILL_CONTRACTS.md](./SKILL_CONTRACTS.md). The legacy catalog remains textual; a pilot `diagnose-fault` bundle export exists (see [SKILL_EXPORT.md](./SKILL_EXPORT.md)), but behavioral evaluation is still pending. The findings and maintenance-stage counts below preserve the original review baseline.
 
 ## Scope and baseline
 
@@ -42,7 +42,7 @@ Tests cover data shape, reference integrity, determinism, assembly, browser beha
 
 ### 4. Metadata has multiple maintenance surfaces
 
-Block documentation, `prompt.md`, stack Markdown, and catalog configuration repeat related information. New stacks still require registration in `STACK_META` and `STACK_ORDER` in `scripts/catalog/config.mjs`; the generator does not edit that registry automatically. Some older, unused templates remain outside the active generator path.
+Block documentation, `prompt.md`, stack Markdown, and catalog configuration repeat related information. The stack generator now registers new stacks in `STACK_META` and `STACK_ORDER` (`scripts/catalog/config.mjs`), and unused legacy templates have been removed, but stack metadata still lives apart from the stack file.
 
 **Next:** introduce one authoritative definition per migrated component, generate consumer views, and keep legacy adapters until parity is proven.
 
@@ -50,7 +50,7 @@ Block documentation, `prompt.md`, stack Markdown, and catalog configuration repe
 
 The two `.github/skills/` directories provide prompt-building and safety-review guidance; they are not the active catalog and are not validated as a skill distribution by `npm run verify`. The prompt-builder helper references examples and platform-specific tool conventions outside the active catalog.
 
-**Next:** classify them as maintainer integrations, audit their instructions before reuse, and keep them separate from distributable capability packages.
+**Next:** they are now labeled as maintainer integrations (`.github/skills/README.md`); audit their instructions before reuse, and keep them separate from distributable capability packages.
 
 ### 6. Previous architecture explicitly rejected manifests and evaluations
 

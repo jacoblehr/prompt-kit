@@ -5,6 +5,15 @@
     "id": "diagnose-fault",
     "version": "0.1.0",
     "description": "Diagnose software faults from supplied reports, logs, or test observations and recommend one safe discriminating experiment. Use when a failure needs evidence-grounded causal assessment; not for implementing fixes, running tests, or general ideation.",
+    "activation": {
+      "job": "diagnostic",
+      "excludes": [
+        "implement changes",
+        "execute tests",
+        "perform incident remediation",
+        "generate unrelated ideas"
+      ]
+    },
     "resources": {
       "examples": "references/examples.json",
       "cases": "references/cases.json"
@@ -732,6 +741,29 @@
           "properties": {
             "step": {
               "$ref": "component.json#/$defs/id"
+            }
+          }
+        },
+        "activation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "job",
+            "excludes"
+          ],
+          "properties": {
+            "job": {
+              "type": "string",
+              "pattern": "^[a-z][a-z -]*[a-z]$"
+            },
+            "excludes": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][^\\n.,;]*[a-z]$"
+              }
             }
           }
         },

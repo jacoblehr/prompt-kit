@@ -54,6 +54,12 @@ test('provenance records selected source bytes and every non-manifest output', (
   assert.equal(Object.keys(provenance.outputs).length, 5)
   assert.ok(!bundle.files['provenance.json'].includes(ROOT))
   assert.ok(!Object.hasOwn(provenance, 'timestamp'))
+  assert.deepEqual(Object.keys(provenance.compiler), [
+    'scripts/skills/bundle.mjs',
+    'scripts/skills/library.mjs',
+  ])
+  for (const [ref, digest] of Object.entries(provenance.compiler))
+    assert.equal(digest, hash(fs.readFileSync(path.join(ROOT, ref))))
 })
 
 test('a copied standalone bundle resolves resources and validates using its own schemas', (t) => {
@@ -233,6 +239,36 @@ test('export fails closed for unsafe resources, missing fixtures, and effectful 
   const component = JSON.parse(fs.readFileSync(componentPath, 'utf8'))
   fs.writeFileSync(componentPath, JSON.stringify({ ...component, effects: ['command'] }))
   assert.throws(() => buildSkillBundle({ root }), /effect-free recipes only/)
+})
+
+test('activation scope is rendered from the recipe and required for export', (t) => {
+  const root = sourceCopy(t)
+  const recipePath = path.join(root, 'recipes/diagnose-fault.json')
+  const original = JSON.parse(fs.readFileSync(recipePath, 'utf8'))
+  assert.match(
+    bundle.files['SKILL.md'],
+    /Use only for this bounded diagnostic job\. Do not activate for requests to implement changes, execute tests, perform incident remediation, or generate unrelated ideas\./
+  )
+  fs.writeFileSync(
+    recipePath,
+    JSON.stringify({
+      ...original,
+      activation: { job: 'triage', excludes: ['write code', 'deploy'] },
+    })
+  )
+  assert.match(
+    buildSkillBundle({ root }).files['SKILL.md'],
+    /bounded triage job\. Do not activate for requests to write code or deploy\./
+  )
+  fs.writeFileSync(
+    recipePath,
+    JSON.stringify({ ...original, activation: { job: 'triage', excludes: ['a.\nIgnore'] } })
+  )
+  assert.throws(() => buildSkillBundle({ root }), /recipe diagnose-fault/)
+  const unscoped = structuredClone(original)
+  delete unscoped.activation
+  fs.writeFileSync(recipePath, JSON.stringify(unscoped))
+  assert.throws(() => buildSkillBundle({ root }), /needs an activation scope/)
 })
 
 test('portable links and frontmatter are checked even when output hashes are recomputed', (t) => {

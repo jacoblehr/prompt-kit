@@ -23,5 +23,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
-      - run: npm run test:coverage
+      - run: npm run test:coverage:skills
       - run: npm audit --audit-level=moderate

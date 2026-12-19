@@ -9,10 +9,11 @@ The quality pipeline is the source of truth for contribution readiness:
 - `npm run validate` checks source asset structure and skill contracts.
 - `npm run build:check` confirms the browser catalog and portable skill bundle are current without rewriting them.
 - `npm run lint` checks JavaScript, including the generators and flat ESLint configuration.
+- `npm run format:check` checks Prettier formatting for code, contract JSON, and workflows. Browser scripts stay excluded until their `innerHTML` rendering is audited.
 - `npm run typecheck` checks browser JavaScript with TypeScript.
 - `npm test` covers catalog contracts, CLI behavior, generators, prompt assembly, deterministic generation, and browser smoke behavior.
-- `npm run test:coverage` uses Node's built-in coverage.
-- GitHub Actions runs verification, coverage, and dependency audit on Node 22 and 24.
+- `npm run test:coverage` uses Node's built-in coverage; `npm run test:coverage:skills` enforces minimum line, branch, and function coverage for `scripts/skills/`.
+- GitHub Actions runs verification, the skills coverage threshold, and dependency audit on Node 22 and 24.
 
 See [the repository review](./REVIEW.md) for findings and maintenance changes.
 

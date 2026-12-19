@@ -1,3 +1,7 @@
 /site-data.js
 /skills/**
 /test-results/**
+# Browser scripts: formatting deferred until their innerHTML rendering is audited
+/site.js
+/site-builder.js
+/site-init.js

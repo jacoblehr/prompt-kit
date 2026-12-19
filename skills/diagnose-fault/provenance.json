@@ -5,7 +5,10 @@
     "id": "diagnose-fault",
     "version": "0.1.0"
   },
-  "compilerHash": "22b417154f2b8d81e47ab6ffd5e4f04f704995f21db7cdb48f471b538bf4218e",
+  "compiler": {
+    "scripts/skills/bundle.mjs": "cef4fbb7f1290a4f83e3b5f4fa749e4c8a25c779ad21c4ea9291e8405296eb5e",
+    "scripts/skills/library.mjs": "f4a2dc7386ff93d22d91447abd103be3bf4ba219a0ae017da1ac75cd798b6cc6"
+  },
   "sources": {
     "components/check-source-grounding/component.json": "2130e2213030cf1e0cc24960de8fa9c747e535fe6cd574465fd714eccec89e53",
     "components/check-source-grounding/instructions.md": "e14adce215498a1e6a960d3d956158eca4ed3d3844a5af5630a87a8f76ad90a0",
@@ -23,7 +26,7 @@
     "prompts/blocks/frame.task/prompt.md": "8337ef07d4105c49e00d9788d44351a35cb745dfb27d66c9edf467ab356fade4",
     "prompts/blocks/guardrail.source-grounding/prompt.md": "7994420dae4eff5fffe8c178d4da46a18e5c53f166ac4e45a1ca081cd358d1ef",
     "prompts/blocks/schema.execution-brief/prompt.md": "e2357903019f3ad18225969ce70a60635386c6cfe355553de5ce5dbc3311ee1b",
-    "recipes/diagnose-fault.json": "aa1f7f3e1c1d0a0389b6a498c5e0f77fe52a0a30485d591119533e89e9cf8b7f",
+    "recipes/diagnose-fault.json": "0de9babc76129deeff43e7b653c09ed37646f7b9666fe05ff47a2e0c7093fce3",
     "schemas/artifacts/causal-assessment.v1.json": "168f17604a9b58803b683bb9ebfd3dfd6ae79e1c8dc26bd1fa4b819a34df5a7d",
     "schemas/artifacts/constraints.v1.json": "53aecd2d2210ff4f17872fa1eff694caeed35a54f2e3e9247782fad5add25ac4",
     "schemas/artifacts/evidence-set.v1.json": "42e952d54a88c44f67347b204a8cbea5fdf766c2bbe8dcd5cf2de0a857529e15",
@@ -31,13 +34,13 @@
     "schemas/artifacts/problem-frame.v1.json": "4f7dabf96db64bc226d0b6e303f6b662dd016bb3080e66e8fbc7c6fd6aae385b",
     "schemas/artifacts/request.v1.json": "3fcce74723c8c4eb636c79d868dd6260bd909ae2a278f48fce391644a8967319",
     "schemas/contracts/component.json": "822dc5af90cb3e8251811b1cf19660eef1bb20ec26c1de71ab3a037c0d53a58d",
-    "schemas/contracts/recipe.json": "368145ff83e000ad0452a21aefc10abcb424ca8243ee7cc8948667b44d4c8c56",
+    "schemas/contracts/recipe.json": "7e440bf68f07f9b7dffe86c6455686915fee0279723b39281c018b70aa7d9560",
     "schemas/contracts/result.json": "f048a09329792b1ab46f735c53e6f00a89642f65441d3c2327d8fd131caa220b"
   },
   "outputs": {
     "SKILL.md": "3f50465289ac2d53fb09e6ba12fa64995cd1455cd9985e02e078977857bc30a0",
     "references/cases.json": "59be80cc17ecfbfbafbfb637aedc43272a6a116f490f6ef52fe1db7cdc711de4",
-    "references/contracts.json": "85a99f00e8a28ea9cf79406b991e40502bd4f2224e5d8fe6a3467d38d22f018e",
+    "references/contracts.json": "0b6ccdb776ed5e774ef9e12d6f05f83cbefe754bc86ec90ed66a76e6a5c7cf8a",
     "references/examples.json": "5dd52f623247541cc19ccd01ea3d68b00f2a8e9f51f8b20c920601f7e5e5fdb4",
     "references/methods.md": "641a004c5afc7e4740ea41b8fe697c677c2233011bb0f4910163c2833a04b6c5"
   }

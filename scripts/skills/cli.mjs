@@ -16,14 +16,12 @@ try {
     )
   }
   if (command === 'export' || command === 'check') {
-    const result = exportSkillBundle({
-      recipeId: recipeId || 'diagnose-fault',
-      ...(destination ? { destination } : {}),
-      check: command === 'check',
-    })
-    console.log(
-      `${command === 'check' ? 'Current' : result.changed ? 'Exported' : 'Unchanged'}: ${result.directory} (${result.files} files)`
-    )
+    const options = { recipeId: recipeId || 'diagnose-fault', check: command === 'check' }
+    if (destination) options.destination = destination
+    const result = exportSkillBundle(options)
+    let label = result.changed ? 'Exported' : 'Unchanged'
+    if (command === 'check') label = 'Current'
+    console.log(`${label}: ${result.directory} (${result.files} files)`)
   } else {
     const library = loadSkillLibrary()
     if (command === 'inventory') console.log(JSON.stringify(buildSkillInventory(library), null, 2))

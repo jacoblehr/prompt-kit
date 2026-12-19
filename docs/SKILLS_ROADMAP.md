@@ -184,13 +184,13 @@ Initial capabilities are read-only reasoning over supplied material. Running com
 
 ### Phase 0 — maintenance baseline (completed in this change)
 
-Dependency refresh, native coverage, working generators, executable mapping, supported Node range, CI, and accurate current-state documentation. Gate: existing catalog remains deterministic and all 45 tests pass; audit has zero known advisories at review time.
+Dependency refresh, native coverage, working generators, executable mapping, supported Node range, CI, and accurate current-state documentation. Gate: existing catalog remains deterministic and all tests pass; audit has zero known advisories at review time.
 
 ### Phase 1 — contract and inventory (foundation implemented)
 
 Implemented minimal component/recipe/artifact schemas, validation, pilot seed mapping, three capability definitions, two atoms, and one linear recipe. `skills:inventory` classifies all active assets by taxonomy; per-asset semantic review remains required before any further promotion. Existing prompt content is unchanged; no asset is marked migrated.
 
-Gate: tests reject duplicate IDs, cycles, invalid schema versions, missing inputs, incompatible handoffs, invalid bounds, and unsafe reference paths. Implemented in `scripts/skills/` with 47 new contract/data/CLI tests. Skill validation is part of `npm run validate` and `npm run verify`; model quality and runtime stop propagation are not claimed.
+Gate: tests reject duplicate IDs, cycles, invalid schema versions, missing inputs, incompatible handoffs, invalid bounds, and unsafe reference paths. Implemented in `scripts/skills/` with contract, data, and CLI tests. Skill validation is part of `npm run validate` and `npm run verify`; model quality and runtime stop propagation are not claimed.
 
 ### Phase 2 — diagnostic pilot and portable bundle (artifacts implemented)
 

@@ -40,7 +40,7 @@ skills/diagnose-fault/
 - `methods.md`: shared atoms emitted once each. They constrain the current artifact rather than introduce competing output schemas.
 - `examples.json`: handwritten complete/blocked/failed schema examples. These are not observed model outputs.
 - `cases.json`: six authored acceptance scenarios and expected outcomes. These are not measured evaluation results.
-- `provenance.json`: recipe version, generator identifier, compiler hash, selected source hashes, and non-manifest output hashes. Original seed paths are provenance labels only, not dependencies to resolve when using the skill. No timestamps, absolute paths, machine names, or original user/session data are emitted.
+- `provenance.json`: recipe version, generator identifier, hashes of the exporter sources (`scripts/skills/bundle.mjs` and `library.mjs`), selected source hashes, and non-manifest output hashes. Original seed paths are provenance labels only, not dependencies to resolve when using the skill. No timestamps, absolute paths, machine names, or original user/session data are emitted.
 
 All references resolve relative to the skill root. No executable scripts, downloaded dependencies, or sibling skills are required inside the package. Structural validation uses repository tooling during development; activation does not assume that tooling is installed.
 
@@ -48,7 +48,7 @@ All references resolve relative to the skill root. No executable scripts, downlo
 
 - `components/*/instructions.md`: new capability procedures and shared methods. They are authoritative for the new skill, not replacements for legacy prompt text.
 - `components/*/component.json`: contracts, bounded passes, effects, checks, and seed provenance.
-- `recipes/diagnose-fault.json`: ordered bindings, output step, resource locations, and activation description.
+- `recipes/diagnose-fault.json`: ordered bindings, output step, resource locations, activation description, and activation scope (`activation.job` and `activation.excludes`, rendered into the skill's scope section).
 - `schemas/`: format and artifact schemas.
 - `fixtures/skills/diagnostic-contracts.json`: schema examples.
 - `fixtures/skills/diagnose-fault.cases.json`: authored behavioral expectations.

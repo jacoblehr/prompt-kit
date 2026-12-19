@@ -3,6 +3,15 @@ const path = require('node:path')
 
 const validName = (value) => /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(value) || 'Use kebab-case.'
 const required = (value) => Boolean(value && value.trim()) || 'Required.'
+// Catalog vocabularies are the single source for stack classification choices.
+const catalog = require('./scripts/catalog/config.mjs')
+const CATALOG_CONFIG = 'scripts/catalog/config.mjs'
+const classification = [
+  ['family', 'Stack family:', catalog.STACK_FAMILY_ORDER],
+  ['stage', 'Stage:', catalog.STACK_STAGE_ORDER],
+  ['outputKind', 'Output kind:', catalog.STACK_OUTPUT_KIND_ORDER],
+  ['stakes', 'Stakes:', catalog.STACK_STAKES_ORDER],
+]
 
 module.exports = function (plop) {
   plop.setHelper('eq', (left, right) => left === right)
@@ -38,7 +47,7 @@ module.exports = function (plop) {
   })
 
   plop.setGenerator('stack', {
-    description: 'Create a stack recipe (then register it in scripts/catalog/config.mjs)',
+    description: 'Create a stack recipe and register it in scripts/catalog/config.mjs',
     prompts: [
       { type: 'input', name: 'name', message: 'Stack name (kebab-case):', validate: validName },
       { type: 'input', name: 'job', message: 'Job description:', validate: required },
@@ -66,6 +75,12 @@ module.exports = function (plop) {
         message: 'Composition notes (include any mode handoff):',
         validate: required,
       },
+      ...classification.map(([name, message, choices]) => ({
+        type: 'list',
+        name,
+        message,
+        choices,
+      })),
     ],
     actions(data) {
       const refs = data.blocks.split(',').map((ref) => ref.trim())
@@ -78,6 +93,20 @@ module.exports = function (plop) {
             sequence: refs.map((ref, index) => `${index + 1}. \`${ref}\``).join('\n'),
             minimum: refs.map((ref) => `\`${ref}\``).join(' + '),
           },
+        },
+        // Runs only if the stack file was created, so duplicates never touch the registry.
+        {
+          type: 'modify',
+          path: CATALOG_CONFIG,
+          pattern: /(const STACK_META = \{\n)/,
+          template:
+            "$1  '{{name}}': {\n    family: '{{{family}}}',\n    stage: '{{stage}}',\n    outputKind: '{{outputKind}}',\n    stakes: '{{stakes}}',\n  },\n",
+        },
+        {
+          type: 'modify',
+          path: CATALOG_CONFIG,
+          pattern: /(const STACK_ORDER = \[[^\]]*?)(\n\])/,
+          template: "$1\n  '{{name}}.md',$2",
         },
       ]
     },

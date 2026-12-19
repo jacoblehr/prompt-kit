@@ -3,6 +3,15 @@
   "id": "diagnose-fault",
   "version": "0.1.0",
   "description": "Diagnose software faults from supplied reports, logs, or test observations and recommend one safe discriminating experiment. Use when a failure needs evidence-grounded causal assessment; not for implementing fixes, running tests, or general ideation.",
+  "activation": {
+    "job": "diagnostic",
+    "excludes": [
+      "implement changes",
+      "execute tests",
+      "perform incident remediation",
+      "generate unrelated ideas"
+    ]
+  },
   "resources": {
     "examples": "fixtures/skills/diagnostic-contracts.json",
     "cases": "fixtures/skills/diagnose-fault.cases.json"

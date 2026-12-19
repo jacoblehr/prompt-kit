@@ -49,6 +49,20 @@
       "required": ["step"],
       "properties": { "step": { "$ref": "component.json#/$defs/id" } }
     },
+    "activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["job", "excludes"],
+      "properties": {
+        "job": { "type": "string", "pattern": "^[a-z][a-z -]*[a-z]$" },
+        "excludes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][^\\n.,;]*[a-z]$" }
+        }
+      }
+    },
     "resources": {
       "type": "object",
       "additionalProperties": false,
