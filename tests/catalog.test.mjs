@@ -3,17 +3,13 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import {
-  BLOCK_TYPE_ORDER,
-  FEATURED_STACKS,
-  STACK_ORDER
-} from '../scripts/catalog/config.mjs'
+import { BLOCK_TYPE_ORDER, FEATURED_STACKS, STACK_ORDER } from '../scripts/catalog/config.mjs'
 import { buildCatalog, renderSiteData } from '../scripts/catalog/build-catalog.mjs'
 import {
   analyzePrompt,
   estimateTokens,
   extractPlaceholders,
-  fillPromptTemplate
+  fillPromptTemplate,
 } from '../scripts/catalog/prompt-utils.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -71,9 +67,12 @@ describe('catalog build API', () => {
     const jobs = new Set(catalog.stacks.map((stack) => stack.job))
 
     assert.deepEqual(
-      ['assumption-inversion', 'counterfactual-roadmap', 'negative-space-critique', 'weird-prototype'].filter(
-        (job) => !jobs.has(job)
-      ),
+      [
+        'assumption-inversion',
+        'counterfactual-roadmap',
+        'negative-space-critique',
+        'weird-prototype',
+      ].filter((job) => !jobs.has(job)),
       []
     )
   })
@@ -84,7 +83,9 @@ describe('catalog build API', () => {
 
     assert.ok(stack)
     assert.ok(Array.isArray(stack.contract.optionalBlocks))
-    assert.ok(stack.contract.optionalBlocks.some((item) => item.includes('`strategy.problem-split`')))
+    assert.ok(
+      stack.contract.optionalBlocks.some((item) => item.includes('`strategy.problem-split`'))
+    )
     assert.equal(stack.contract.fullSequence.includes('`strategy.problem-split`'), false)
   })
 })
@@ -104,7 +105,10 @@ describe('prompt utilities', () => {
     const analysis = analyzePrompt('Think carefully about this vague thing and make it better.')
 
     assert.equal(analysis.wordCount, 10)
-    assert.equal(analysis.estimatedTokens, estimateTokens('Think carefully about this vague thing and make it better.'))
+    assert.equal(
+      analysis.estimatedTokens,
+      estimateTokens('Think carefully about this vague thing and make it better.')
+    )
     assert.ok(analysis.hints.some((hint) => hint.type === 'vague'))
     assert.ok(analysis.hints.some((hint) => hint.type === 'format'))
   })
@@ -112,14 +116,30 @@ describe('prompt utilities', () => {
   test('prompt analysis recognizes returns sections and ignores code refs for wording checks', () => {
     const analysis = analyzePrompt('Evaluate the draft. Returns: verdict and next action.')
 
-    assert.equal(analysis.hints.some((hint) => hint.type === 'format'), false)
+    assert.equal(
+      analysis.hints.some((hint) => hint.type === 'format'),
+      false
+    )
 
-    const refOnly = analyzePrompt('Use `improve-prompt` with `improve-prompt` before `improve-prompt`.')
-    assert.equal(refOnly.hints.some((hint) => hint.type === 'vague'), false)
-    assert.equal(refOnly.hints.some((hint) => hint.type === 'repetition'), false)
+    const refOnly = analyzePrompt(
+      'Use `improve-prompt` with `improve-prompt` before `improve-prompt`.'
+    )
+    assert.equal(
+      refOnly.hints.some((hint) => hint.type === 'vague'),
+      false
+    )
+    assert.equal(
+      refOnly.hints.some((hint) => hint.type === 'repetition'),
+      false
+    )
 
-    const repeated = analyzePrompt('Return results. risk signal risk signal risk signal risk signal risk signal.')
-    assert.equal(repeated.hints.some((hint) => hint.type === 'repetition'), true)
+    const repeated = analyzePrompt(
+      'Return results. risk signal risk signal risk signal risk signal risk signal.'
+    )
+    assert.equal(
+      repeated.hints.some((hint) => hint.type === 'repetition'),
+      true
+    )
   })
 })
 

@@ -65,28 +65,30 @@ describe('block contract completeness', () => {
   test('all Rubric blocks have non-empty copy', () => {
     const rubrics = blocks.filter((b) => b.sourceKind === 'Rubric')
     assert.ok(rubrics.length > 0, 'expected at least one Rubric block')
-    const failures = rubrics
-      .filter((b) => !b.copy?.length)
-      .map((b) => b.key)
+    const failures = rubrics.filter((b) => !b.copy?.length).map((b) => b.key)
     assert.deepEqual(failures, [], `These rubrics have empty copy: ${failures.join(', ')}`)
   })
 
   test('all Prompt Blocks have non-empty copy', () => {
     const promptBlocks = blocks.filter((b) => b.sourceKind === 'Prompt Block')
     assert.ok(promptBlocks.length > 0, 'expected at least one Prompt Block')
-    const failures = promptBlocks
-      .filter((b) => !b.copy?.length)
-      .map((b) => b.key)
+    const failures = promptBlocks.filter((b) => !b.copy?.length).map((b) => b.key)
     assert.deepEqual(failures, [], `These prompt blocks have empty copy: ${failures.join(', ')}`)
   })
 })
 
 describe('domain overlay contract completeness', () => {
   test('domain and lens overlays are copyable prompt overlays', () => {
-    const files = execSync("find domains -maxdepth 1 -type f -name '*.md' ! -name README.md | sort", {
-      cwd: ROOT,
-      encoding: 'utf8'
-    }).trim().split('\n').filter(Boolean)
+    const files = execSync(
+      "find domains -maxdepth 1 -type f -name '*.md' ! -name README.md | sort",
+      {
+        cwd: ROOT,
+        encoding: 'utf8',
+      }
+    )
+      .trim()
+      .split('\n')
+      .filter(Boolean)
 
     assert.equal(files.length, 12)
 
@@ -162,7 +164,9 @@ describe('stack ref integrity', () => {
     const stack = stacks.find((s) => s.job === 'agentic-coding')
 
     assert.ok(stack, 'agentic-coding stack should exist')
-    assert.ok(stack.contract.optionalBlocks.some((item) => item.includes('`strategy.problem-split`')))
+    assert.ok(
+      stack.contract.optionalBlocks.some((item) => item.includes('`strategy.problem-split`'))
+    )
     assert.equal(stack.contract.fullSequence.includes('`strategy.problem-split`'), false)
   })
 
@@ -184,7 +188,10 @@ describe('stack ref integrity', () => {
       if (!stack.composition?.phaseOrder) {
         failures.push(`${stack.key}: missing composition phase order`)
       }
-      if (!Array.isArray(stack.composition?.strengths) || stack.composition.strengths.length === 0) {
+      if (
+        !Array.isArray(stack.composition?.strengths) ||
+        stack.composition.strengths.length === 0
+      ) {
         failures.push(`${stack.key}: missing composition strengths`)
       }
     }
@@ -266,15 +273,20 @@ describe('browser builder reference coverage', () => {
   }
 
   test('all builder starter refs resolve to known blocks', () => {
-    const refs = [...siteJs.matchAll(/starterRefs:\s*\[([^\]]*)\]/g)]
-      .flatMap((match) => [...match[1].matchAll(/"([^"]+)"/g)].map((refMatch) => refMatch[1]))
+    const refs = [...siteJs.matchAll(/starterRefs:\s*\[([^\]]*)\]/g)].flatMap((match) =>
+      [...match[1].matchAll(/"([^"]+)"/g)].map((refMatch) => refMatch[1])
+    )
 
     const failures = refs.filter((ref) => !knownRefs.has(ref))
     assert.deepEqual(failures, [])
   })
 
   test('all generated block types are known by the browser builder', () => {
-    assert.match(siteJs, /meta\.blockTypeOrder/, 'site.js should read block type order from catalog metadata')
+    assert.match(
+      siteJs,
+      /meta\.blockTypeOrder/,
+      'site.js should read block type order from catalog metadata'
+    )
     const uiTypes = new Set(globalThis.SITE_DATA.meta.blockTypeOrder)
     const generatedTypes = new Set(blocks.map((block) => block.blockType).filter(Boolean))
 

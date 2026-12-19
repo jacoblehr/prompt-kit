@@ -17,7 +17,9 @@ async function loadCatalog() {
 }
 
 function truncate(text = '', length = 80) {
-  const normalized = String(text || '').replace(/\s+/g, ' ').trim()
+  const normalized = String(text || '')
+    .replace(/\s+/g, ' ')
+    .trim()
   if (normalized.length <= length) return normalized || 'N/A'
   return `${normalized.slice(0, length - 3)}...`
 }
@@ -74,7 +76,9 @@ listCmd
       const count = stack.contract?.fullSequence?.length || 0
       const optionalCount = stack.contract?.optionalBlocks?.length || 0
       const suffix = optionalCount > 0 ? `, ${optionalCount} optional` : ''
-      console.log(`  ${stack.job || stack.title} - ${truncate(stack.summary, 64)} (${count} default blocks${suffix})`)
+      console.log(
+        `  ${stack.job || stack.title} - ${truncate(stack.summary, 64)} (${count} default blocks${suffix})`
+      )
     })
   })
 

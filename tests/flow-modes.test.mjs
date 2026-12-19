@@ -2,10 +2,7 @@ import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import {
-  assembleFlatPrompt,
-  assembleStructuredPrompt
-} from '../scripts/catalog/prompt-utils.mjs'
+import { assembleFlatPrompt, assembleStructuredPrompt } from '../scripts/catalog/prompt-utils.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -17,7 +14,7 @@ describe('compose prompt assembly', () => {
   test('flat assembly concatenates resolved block copy without section wrappers', () => {
     const items = [
       { copy: 'Investigate {context} carefully.' },
-      { copy: 'Return a decision memo for {context}.' }
+      { copy: 'Return a decision memo for {context}.' },
     ]
 
     const output = assembleFlatPrompt(items, { '{context}': 'the outage' })
@@ -30,16 +27,19 @@ describe('compose prompt assembly', () => {
   })
 
   test('structured assembly preserves section and block headings', () => {
-    const output = assembleStructuredPrompt([
-      {
-        label: 'Instruction',
-        items: [{ title: 'Task', copy: 'Frame {context}.' }]
-      },
-      {
-        label: 'Checks',
-        items: [{ title: 'Execution Brief', copy: 'Return next steps for {context}.' }]
-      }
-    ], { '{context}': 'the migration' })
+    const output = assembleStructuredPrompt(
+      [
+        {
+          label: 'Instruction',
+          items: [{ title: 'Task', copy: 'Frame {context}.' }],
+        },
+        {
+          label: 'Checks',
+          items: [{ title: 'Execution Brief', copy: 'Return next steps for {context}.' }],
+        },
+      ],
+      { '{context}': 'the migration' }
+    )
 
     assert.ok(output.includes('## Instruction'))
     assert.ok(output.includes('### Task'))
@@ -51,14 +51,10 @@ describe('compose prompt assembly', () => {
   })
 
   test('empty items are skipped in both output modes', () => {
-    const flat = assembleFlatPrompt([
-      { copy: 'Use this.' },
-      { copy: '   ' },
-      { copy: '' }
-    ])
+    const flat = assembleFlatPrompt([{ copy: 'Use this.' }, { copy: '   ' }, { copy: '' }])
     const structured = assembleStructuredPrompt([
       { label: 'Instruction', items: [{ title: 'Task', copy: 'Use this.' }] },
-      { label: 'Checks', items: [{ title: 'Empty', copy: '   ' }] }
+      { label: 'Checks', items: [{ title: 'Empty', copy: '   ' }] },
     ])
 
     assert.equal(flat, 'Use this.')
@@ -70,7 +66,10 @@ describe('compose-only stack metadata', () => {
   test('all stacks can be rendered without flow selection', () => {
     const failures = []
     for (const stack of stacks) {
-      if (!Array.isArray(stack.contract?.fullSequence) || stack.contract.fullSequence.length === 0) {
+      if (
+        !Array.isArray(stack.contract?.fullSequence) ||
+        stack.contract.fullSequence.length === 0
+      ) {
         failures.push(`stack "${stack.key}" is missing a full sequence`)
       }
       if (Object.prototype.hasOwnProperty.call(stack, 'flow')) {

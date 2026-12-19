@@ -44,8 +44,9 @@ describe('browser smoke', () => {
     search.dispatchEvent(new Event('input', { bubbles: true }))
     dom.window.PromptKit.applyFilters()
 
-    const visibleCards = [...document.querySelectorAll('.card.searchable')]
-      .filter((card) => !card.classList.contains('hidden'))
+    const visibleCards = [...document.querySelectorAll('.card.searchable')].filter(
+      (card) => !card.classList.contains('hidden')
+    )
 
     assert.ok(visibleCards.length < allCards.length, 'expected search to hide non-matching cards')
   })
